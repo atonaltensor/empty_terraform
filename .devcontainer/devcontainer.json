@@ -6,6 +6,7 @@
     "ghcr.io/devcontainers/features/terraform:1": {},
     "ghcr.io/devcontainers/features/aws-cli:1": {}
   },
+  "runArgs": ["--env-file", ".devcontainer/.env"],
   "customizations": {
     "vscode": {
       "extensions": [
@@ -16,5 +17,5 @@
       ]
     }
   },
-  "postCreateCommand": "pip install --upgrade pip && [ -f requirements.txt ] && pip install -r requirements.txt || true"
+  "postCreateCommand": "pip install --upgrade pip && ([ -f requirements.txt ] && pip install -r requirements.txt || true) && bash .devcontainer/setup.sh"
 }
